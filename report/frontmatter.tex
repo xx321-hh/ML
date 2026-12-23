@@ -1,0 +1,12 @@
+\title{面向局部历史输入损坏的鲁棒选择性表示时间序列预测}
+\author{作者：\underline{\hspace{3cm}}\qquad 单位：\underline{\hspace{3cm}}}
+\date{\today}
+\maketitle
+
+\begin{abstract}
+选择性表示空间（Selective Representation Space, SRS）通过选择并重排历史候选 patch 构造时间序列预测表示。本报告复现 SRSNet 的 ETTh1 单设置结果，并在此基础上构建鲁棒 HCSRSNet：将未来预测区间分组，为每组选择历史 patch；训练时加入局部缺失/异常视图，并约束未受损候选上的选择分布稳定、降低受损候选的选择质量。在 ETTh1 与 ETTh2 的混合 corruption 测试中，鲁棒 HCSRSNet 的四个预测长度等权平均归一化 MSE 分别比 SRSNet 低约 4.09\% 和 2.82\%。但单个 horizon 上存在退化，且 HCSRSNet 的训练与推理成本更高。由于鲁棒实验仅使用一个随机种子和一种合成扰动协议，本文将其视为初步证据，而非普遍性能结论。
+\end{abstract}
+
+\noindent\textbf{关键词：}长时序预测；选择性表示空间；patch 选择；鲁棒训练；历史输入损坏
+
+\noindent\textbf{主要结论：}鲁棒 HCSRSNet 在两个 ETT 数据集的受损输入等权平均误差上有所改善，但其收益依赖预测长度，并伴随明显计算开销。

@@ -1,0 +1,103 @@
+\section{实验结果与分析}
+
+\subsection{原始方法复现}
+
+原论文 Table 8 报告 SRSNet 在 ETTh1、预测长度 96 下的 MSE/MAE 为 \(0.366\pm0.001\) 与 \(0.394\pm0.001\)\cite{wu2025srs}。本项目 clean-input 复现（seed 2021，\(T=512\)、patch 长度/步长 24）得到归一化 MSE \(0.3655\)、MAE \(0.3941\)，与论文结果在报告精度下接近。
+
+\begin{table}[htbp]
+\centering
+\caption{SRSNet 在 ETTh1、\(L=96\) 下的干净输入复现结果。}
+\begin{tabular}{lcc}
+\toprule
+来源 & MSE & MAE \\
+\midrule
+原论文报告 & \(0.366\pm0.001\) & \(0.394\pm0.001\) \\
+本项目复现 & \(0.3655\) & \(0.3941\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+该复现只覆盖一个数据集、一个 horizon；它不能代替原论文完整的多数据集/多 seed 复现。下文鲁棒测试使用人工受损的验证/测试输入，属于新实验协议，不与上述干净输入复现混为一谈。
+
+\subsection{鲁棒实验：逐 horizon 对比}
+
+表中数值为 \(\mathrm{MSE}_{\rm norm}/\mathrm{MAE}_{\rm norm}\)。\(\Delta\mathrm{MSE}\) 定义为 \((\mathrm{HCS}/\mathrm{SRS}-1)\times100\%\)，负值代表鲁棒 HCSRSNet 的 MSE 较低。
+
+\begin{table}[htbp]
+\centering
+\caption{ETTh1 在 mixed corruption 验证/测试下的结果（seed 2026）。}
+\small
+\begin{tabular}{rccrr}
+\toprule
+\(L\) & SRSNet MSE/MAE & 鲁棒 HCSRSNet MSE/MAE & \(\Delta\)MSE & \(\Delta\)MAE \\
+\midrule
+96  & \(0.7655/0.6579\) & \(\mathbf{0.7569/0.6526}\) & \(-1.12\%\) & \(-0.80\%\) \\
+192 & \(\mathbf{0.7141/0.6310}\) & \(0.7219/0.6365\) & \(+1.10\%\) & \(+0.87\%\) \\
+336 & \(0.7341/0.6501\) & \(\mathbf{0.6588/0.5992}\) & \(-10.26\%\) & \(-7.84\%\) \\
+720 & \(0.6803/0.6373\) & \(\mathbf{0.6380/0.6120}\) & \(-6.21\%\) & \(-3.96\%\) \\
+\midrule
+四 horizon 等权平均 & \(0.7235/0.6441\) & \(\mathbf{0.6939/0.6251}\) & \(-4.09\%\) & \(-2.95\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{ETTh2 在 mixed corruption 验证/测试下的结果（seed 2026）。}
+\small
+\begin{tabular}{rccrr}
+\toprule
+\(L\) & SRSNet MSE/MAE & 鲁棒 HCSRSNet MSE/MAE & \(\Delta\)MSE & \(\Delta\)MAE \\
+\midrule
+96  & \(0.9095/0.6408\) & \(\mathbf{0.8212/0.6062}\) & \(-9.70\%\) & \(-5.39\%\) \\
+192 & \(0.7322/0.5788\) & \(\mathbf{0.6774/0.5542}\) & \(-7.48\%\) & \(-4.25\%\) \\
+336 & \(\mathbf{0.6127/0.5438}\) & \(0.6642/0.5671\) & \(+8.40\%\) & \(+4.29\%\) \\
+720 & \(\mathbf{0.5859/0.5462}\) & \(0.5972/0.5528\) & \(+1.93\%\) & \(+1.20\%\) \\
+\midrule
+四 horizon 等权平均 & \(0.7101/0.5774\) & \(\mathbf{0.6900/0.5701}\) & \(-2.82\%\) & \(-1.27\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两数据集的四 horizon 等权平均均呈改善趋势；但逐 horizon 结果存在反转。ETTh1 的 \(L=192\) 与 ETTh2 的 \(L=336,720\) 中，鲁棒 HCSRSNet 的误差高于 SRSNet。因此，平均收益并不意味着每个预测长度均受益。
+
+\subsection{区间误差与计算成本}
+
+在 \(L=192\) 时，HCSRSNet 将预测划分为三个 64 步区间。以下为保存预测数组尺度下的分段 MSE/MAE：
+
+\begin{table}[htbp]
+\centering
+\caption{预测长度 192 的分段误差。}
+\small
+\begin{tabular}{llcc}
+\toprule
+数据集 & 区间 & SRSNet MSE/MAE & 鲁棒 HCSRSNet MSE/MAE \\
+\midrule
+ETTh1 & 1--64    & \(10.7916/2.1018\) & \(\mathbf{10.5813/2.0862}\) \\
+ETTh1 & 65--128  & \(\mathbf{10.4222/1.9329}\) & \(10.3959/1.9386\) \\
+ETTh1 & 129--192 & \(\mathbf{10.8445/1.9815}\) & \(10.8547/1.9920\) \\
+ETTh2 & 1--64    & \(30.2995/4.1102\) & \(\mathbf{29.3580/4.0084}\) \\
+ETTh2 & 65--128  & \(\mathbf{26.4766/3.6474}\) & \(27.0197/3.5121\) \\
+ETTh2 & 129--192 & \(\mathbf{28.3385/3.7166}\) & \(28.5611/3.6791\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{四个 horizon 的平均训练与推理耗时（秒）。}
+\begin{tabular}{lrrrr}
+\toprule
+数据集 & SRSNet 训练 & HCSRSNet 训练 & SRSNet 推理 & HCSRSNet 推理 \\
+\midrule
+ETTh1 & 146.8 & 1163.6 & 3.48 & 9.78 \\
+ETTh2 & 207.7 & 1236.5 & 3.48 & 10.62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+鲁棒 HCSRSNet 的平均训练时间约为 SRSNet 的 6--8 倍，平均推理时间约为 2.8--3.1 倍。效率数字来自当前机器上的日志记录，实际耗时会受硬件与训练停止轮次影响。
+
+\subsection{结果解释与协议限制}
+
+鲁棒 HCSRSNet 在两个数据集的平均 MSE/MAE 上均有改善，但分段误差表明，受益可能集中于部分未来区间，而不是整段预测一致改善。当前实验还只有一个随机种子，并且使用固定强度、局部混合扰动。ETTh1 的 HCSRSNet \(L=96\) 报告未记录独立的 \texttt{robust\_val\_corruption} 参数，其验证协议无法由保存元数据确认；该设置的结果需谨慎纳入宏平均。

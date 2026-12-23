@@ -1,0 +1,25 @@
+\section{研究背景与问题定义}
+
+\subsection{背景与动机}
+
+长时序预测（long-term time-series forecasting, LTSF）根据历史观测预测未来多个时间步，应用于能源、环境和工业监测等场景。Patch-based 方法将历史序列切分为局部子序列，再把 patch 作为表示单元，以保留局部模式并减少时间维建模长度。PatchTST 是代表性的 patch-based forecasting 方法之一\cite{nie2023patchtst}。
+
+SRSNet 的 Selective Representation Space（SRS）模块指出，固定相邻 patch 在不同输入窗口中总取相同位置，可能错过更有预测价值的历史片段，或把异常和无关片段纳入表示。SRS 通过可学习的 Selective Patching 与 Dynamic Reassembly 选择和重排候选片段\cite{wu2025srs}。本报告进一步关注一种实际风险：局部缺失或异常会污染候选 patch，并误导选择器。
+
+相关研究也开始处理 patch 间模式差异和分布漂移，例如 TFPS 使用模式识别与专家来建模不同 patch 模式\cite{sun2025tfps}。本报告不复现该类专家架构，而是检验另一种干预：通过成对 clean/corrupt 训练视图和选择器约束，降低局部受损历史 patch 对选择的影响。
+
+\subsection{任务定义}
+
+设历史输入为 \(\mathbf X\in\mathbb R^{B\times T\times C}\)，未来目标为 \(\mathbf Y\in\mathbb R^{B\times L\times C}\)，其中 \(B\)、\(T\)、\(C\)、\(L\) 分别表示 batch size、历史长度、变量数和预测长度。模型学习
+\[
+f_\theta:\mathbf X\mapsto\widehat{\mathbf Y},
+\qquad
+\widehat{\mathbf Y}\in\mathbb R^{B\times L\times C}.
+\]
+ETTh1 与 ETTh2 是 ETT（Electricity Transformer Temperature）基准中的小时级多变量序列，分别记录两个变压器的温度和负荷相关变量\cite{zhou2021informer}。本项目采用多变量预测配置，所有数据通道均作为预测目标。
+
+\subsection{研究目标}
+
+本报告研究局部历史损坏下的预测鲁棒性：在训练阶段从历史输入构造受损视图，在验证和测试阶段使用固定的 mixed corruption，并保持未来标签不变。研究问题是：受损视图监督与选择器约束能否降低受损历史输入下的预测误差？
+
+该设置针对受控的合成腐蚀，不代表所有真实传感器故障、自然缺失机制或广义分布漂移；报告中的结论限定在 ETTh1/ETTh2、指定扰动协议和当前训练配置内。
