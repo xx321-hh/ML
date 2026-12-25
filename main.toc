@@ -1,0 +1,27 @@
+\contentsline {section}{\numberline {1}研究背景与问题定义}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}从固定分块到选择性表示}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}任务定义与研究范围}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}实验设计}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}原始 SRS 的候选构造与表示融合}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}HCS：预测区间条件化的历史选择}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}配对历史视图与候选受损掩码}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}预测与选择器的联合训练目标}{6}{subsection.2.4}%
+\contentsline {section}{\numberline {3}实验设置}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}数据集与参数设置}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}对比设置与扰动协议}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}评价指标}{7}{subsection.3.3}%
+\contentsline {section}{\numberline {4}实验结果与分析}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}论文复现结果}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}主要实验结果}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}预测长度分析}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}结果边界}{9}{subsection.4.4}%
+\contentsline {section}{\numberline {5}总结与展望}{9}{section.5}%
+\contentsline {section}{\numberline {6}参考文献}{11}{section.6}%
+\contentsline {section}{\numberline {7}附录}{12}{section*.7}%
+\contentsline {subsection}{\numberline {A}各数据集与预测长度的完整结果}{12}{appendix.A}%
+\contentsline {subsection}{\numberline {B}AI 使用记录}{13}{appendix.B}%
+\contentsline {subsection}{\numberline {C}skill文件}{14}{appendix.C}%
+\contentsline {subsection}{\numberline {D}实验代码}{16}{appendix.D}%
+\contentsline {subsubsection}{\numberline {D.1}区间条件化}{17}{subsection.D.1}%
+\contentsline {subsubsection}{\numberline {D.2}扰动构造}{21}{subsection.D.2}%
+\contentsline {subsubsection}{\numberline {D.3}模型训练脚本}{23}{subsection.D.3}%

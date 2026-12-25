@@ -1,0 +1,23 @@
+% ===== 自定义摘要样式 =====
+\renewenvironment{abstract}{%
+    \par\vspace{1em}
+    {\centering\zihao{4}\heiti 摘\quad 要\par}% 
+    \vspace{0.6em}
+    \begingroup
+        \zihao{-4}% 小四，即 12pt，与正文一致
+        \linespread{1.35}\selectfont% 增大摘要行距
+        \setlength{\parindent}{2em}% 摘要正文首行缩进
+        \setlength{\parskip}{0.35em}
+}{%
+    \par\endgroup
+    \vspace{0.8em}
+}
+
+\begin{abstract}
+长时序预测需要从历史观测中提取对未来预测有用的信息，但真实时序中普遍存在局部缺失或异常值。这些污染可能影响候选 patch 的质量，并进一步误导选择器，使模型偏向不可靠的历史片段。针对这一问题，本报告研究一种鲁棒 HCSRSNet，将未来区间条件化的历史 patch 选择与配对干净/受损视图训练相结合，旨在提升选择器在局部污染条件下的鲁棒性，并增强历史信息筛选与未来预测之间的匹配程度。
+
+实验在 ETTh1、ETTh2、ETTm1、ETTm2、Electricity、Solar 和 Weather 七个数据集及四种预测长度设置下进行，并以 MSE 和 MAE 作为评价指标。结果显示，鲁棒 HCSRSNet 在 28 个数据集--预测长度组合中的 21 个取得较低的 MSE；对 28 个组合进行直接等权平均后，表内 MSE 由 0.6987 降至 0.6445，相对下降 7.76\%，MAE 由 0.5785 降至 0.5479，下降 5.29\%。然而，部分数据集上单一预测长度上的结果出现退化，表明模型优势并非在所有设置下都一致。代码链接为https://github.com/xx321-hh/ML。
+
+\vspace{0.2em}
+\noindent\textbf{关键词：}时序预测；选择性表示空间；区间条件化选择；鲁棒训练；历史输入损坏
+\end{abstract}

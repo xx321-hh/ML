@@ -1,0 +1,102 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.8cm,right=2.8cm,top=2.5cm,bottom=2.5cm}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{fvextra}
+\usepackage[
+  backend=biber,style=numeric-comp,sorting=none,giveninits=true,
+  maxbibnames=99,doi=true,url=false,isbn=false,eprint=false
+]{biblatex}
+\usepackage[hidelinks]{hyperref}
+
+\addbibresource{references.bib}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\linespread{1.12}
+\setlist{nosep,leftmargin=2em}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\captionsetup[table]{position=top,skip=6pt,font=small,labelfont=bf}
+\captionsetup[figure]{skip=6pt,font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\ctexset{
+  section={format=\Large\bfseries,beforeskip=1.1ex plus .3ex,afterskip=.6ex},
+  subsection={format=\normalsize\bfseries,beforeskip=.9ex plus .2ex,afterskip=.4ex}
+}
+\hypersetup{
+  pdftitle={面向局部历史输入损坏的鲁棒选择性表示时间序列预测},
+  pdfsubject={算法改进与实验分析}
+}
+\AtBeginBibliography{\small}
+
+\begin{document}
+\input{cover} % 引入封面
+\clearpage
+\tableofcontents
+\clearpage
+\input{frontmatter}
+\clearpage
+\input{chapters/01_background}
+\input{chapters/02_method_design}
+\input{chapters/03_experiments}
+\input{chapters/04_results_analysis}
+\input{chapters/05_conclusion_outlook}
+\FloatBarrier
+\clearpage
+\printbibliography[heading=bibnumbered,title={参考文献}]
+% --------- 附录 ---------
+\clearpage % 确保附录在新的一页开始
+\appendix % 开启附录模式，后面的 section 会变成 A, B, C
+\phantomsection
+\addcontentsline{toc}{section}{\protect\numberline{7}附录}
+\begingroup
+% Show appendix sections as children of "7 附录" in the table of contents.
+\let\appendixOriginalAddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+  \def\appendixTarget{#1}%
+  \def\appendixLevel{#2}%
+  \def\appendixToc{toc}%
+  \def\appendixSection{section}%
+  \def\appendixSubsection{subsection}%
+  \ifx\appendixTarget\appendixToc
+    \ifx\appendixLevel\appendixSection
+      \appendixOriginalAddcontentsline{toc}{subsection}{#3}%
+    \else
+      \ifx\appendixLevel\appendixSubsection
+        \appendixOriginalAddcontentsline{toc}{subsubsection}{#3}%
+      \else
+        \appendixOriginalAddcontentsline{#1}{#2}{#3}%
+      \fi
+    \fi
+  \else
+    \appendixOriginalAddcontentsline{#1}{#2}{#3}%
+  \fi
+}
+\input{chapters/appendix}
+\endgroup
+\end{document}

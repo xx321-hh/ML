@@ -1,0 +1,499 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{zhou2021informer}{inproceedings}{}
+      \name{author}{7}{}{%
+        {{hash=c7def614c5b94aa5499428a9644f024d}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Haoyi},
+           giveni={H\bibinitperiod}}}%
+        {{hash=452a67ad1218340845acd7e598d57f19}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Shanghang},
+           giveni={S\bibinitperiod}}}%
+        {{hash=146dd5c72b5270e6c98219a385645574}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Jieqi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=53eda2415f95a1d1f76572f661905aab}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Shuai},
+           giveni={S\bibinitperiod}}}%
+        {{hash=221d23a1cc1702c31044af688c0b7c39}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jianxin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=aa0c7ab0b9dad5902ab8fc501f57cd77}{%
+           family={Xiong},
+           familyi={X\bibinitperiod},
+           given={Hui},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d4d97ecef44bb5d1d6dab7f91276d649}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Wancai},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd1f7c12e5bef04a5e71b623a18fadec}
+      \strng{fullhash}{116045fd64aa9173a259ff5ef8541d4b}
+      \strng{bibnamehash}{116045fd64aa9173a259ff5ef8541d4b}
+      \strng{authorbibnamehash}{116045fd64aa9173a259ff5ef8541d4b}
+      \strng{authornamehash}{fd1f7c12e5bef04a5e71b623a18fadec}
+      \strng{authorfullhash}{116045fd64aa9173a259ff5ef8541d4b}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the AAAI Conference on Artificial Intelligence}
+      \field{number}{12}
+      \field{title}{Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting}
+      \field{volume}{35}
+      \field{year}{2021}
+      \field{pages}{11106\bibrangedash 11115}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1609/aaai.v35i12.17325
+      \endverb
+      \verb{urlraw}
+      \verb https://ojs.aaai.org/index.php/AAAI/article/view/17325
+      \endverb
+      \verb{url}
+      \verb https://ojs.aaai.org/index.php/AAAI/article/view/17325
+      \endverb
+    \endentry
+    \entry{nie2023patchtst}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=a15355c8729e3c717f7be125dfd1c99b}{%
+           family={Nie},
+           familyi={N\bibinitperiod},
+           given={Yuqi},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=612f9b83cb994f945e67dd85173670ad}{%
+           family={Nguyen},
+           familyi={N\bibinitperiod},
+           given={Nam\bibnamedelima H.},
+           giveni={N\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=ff7e34b128e92cb56236e7b7c679c2d3}{%
+           family={Sinthong},
+           familyi={S\bibinitperiod},
+           given={Phanwadee},
+           giveni={P\bibinitperiod}}}%
+        {{hash=c7a827c9952f35ee3dc2aa45280bf4a6}{%
+           family={Kalagnanam},
+           familyi={K\bibinitperiod},
+           given={Jayant},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{3d1c620805148cd1766b8bf51af48276}
+      \strng{fullhash}{16c26622d4dcecc6081b44b436223d1b}
+      \strng{bibnamehash}{16c26622d4dcecc6081b44b436223d1b}
+      \strng{authorbibnamehash}{16c26622d4dcecc6081b44b436223d1b}
+      \strng{authornamehash}{3d1c620805148cd1766b8bf51af48276}
+      \strng{authorfullhash}{16c26622d4dcecc6081b44b436223d1b}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations}
+      \field{eprinttype}{arxiv}
+      \field{title}{A Time Series is Worth 64 Words: Long-term Forecasting with Transformers}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb 2211.14730
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2211.14730
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2211.14730
+      \endverb
+    \endentry
+    \entry{wu2025srs}{inproceedings}{}
+      \name{author}{7}{}{%
+        {{hash=b1799342526259ac9d23fc0a8925fffa}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Xingjian},
+           giveni={X\bibinitperiod}}}%
+        {{hash=d6d52a0243503e7c1dcb684d785c3491}{%
+           family={Qiu},
+           familyi={Q\bibinitperiod},
+           given={Xiangfei},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b1e36be57722871e2954ad6e4ed3c245}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Hanyin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=112ef059ade82b9e34e884728f6d705d}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Zhengyu},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=f81ba2a9f2a9040404d2ea95e357ad57}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Jilin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=757d507f8cdabf114d2eda8504df1c7d}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Chenjuan},
+           giveni={C\bibinitperiod}}}%
+        {{hash=68d4747f396b8c8dd2209ca3a8ea466a}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Bin},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Curran Associates, Inc.}%
+      }
+      \strng{namehash}{0e3b1573b9a425fdeba83cef4beb5f15}
+      \strng{fullhash}{e38c4882ec691158ff6eea4a3c08d02a}
+      \strng{bibnamehash}{e38c4882ec691158ff6eea4a3c08d02a}
+      \strng{authorbibnamehash}{e38c4882ec691158ff6eea4a3c08d02a}
+      \strng{authornamehash}{0e3b1573b9a425fdeba83cef4beb5f15}
+      \strng{authorfullhash}{e38c4882ec691158ff6eea4a3c08d02a}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{eprinttype}{arxiv}
+      \field{title}{Enhancing Time Series Forecasting through Selective Representation Spaces: A Patch Perspective}
+      \field{volume}{38}
+      \field{year}{2025}
+      \field{pages}{23328\bibrangedash 23354}
+      \range{pages}{27}
+      \verb{doi}
+      \verb 10.52202/085713-0789
+      \endverb
+      \verb{eprint}
+      \verb 2510.14510
+      \endverb
+      \verb{urlraw}
+      \verb https://proceedings.neurips.cc/paper_files/paper/2025/hash/21beeac772f6f84d1517a2fc81e582d0-Abstract-Conference.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.neurips.cc/paper_files/paper/2025/hash/21beeac772f6f84d1517a2fc81e582d0-Abstract-Conference.html
+      \endverb
+    \endentry
+    \entry{zhou2022fedformer}{inproceedings}{}
+      \name{author}{6}{}{%
+        {{hash=b7c580a66fa1a8e148a3650ea5ed0442}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Tian},
+           giveni={T\bibinitperiod}}}%
+        {{hash=a5a52820d7dcf4b185a5ad6a84710cf5}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Ziqing},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=42f489c44112b767da11a846147b8faf}{%
+           family={Wen},
+           familyi={W\bibinitperiod},
+           given={Qingsong},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=3c418d4a6595ce433287b71d6b8adbd3}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=682cbdfdff39cd380a6fb32573c1ce7b}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Liang},
+           giveni={L\bibinitperiod}}}%
+        {{hash=1ec450ccbc283608eae1f75d15f46f63}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Rong},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {PMLR}%
+      }
+      \strng{namehash}{18f7482e5c353b8366d8b8b487645ae0}
+      \strng{fullhash}{80fbcfeee351e0c00291c18ea4cfdde5}
+      \strng{bibnamehash}{80fbcfeee351e0c00291c18ea4cfdde5}
+      \strng{authorbibnamehash}{80fbcfeee351e0c00291c18ea4cfdde5}
+      \strng{authornamehash}{18f7482e5c353b8366d8b8b487645ae0}
+      \strng{authorfullhash}{80fbcfeee351e0c00291c18ea4cfdde5}
+      \field{extraname}{2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 39th International Conference on Machine Learning}
+      \field{series}{Proceedings of Machine Learning Research}
+      \field{title}{{FED}former: Frequency Enhanced Decomposed Transformer for Long-term Series Forecasting}
+      \field{volume}{162}
+      \field{year}{2022}
+      \field{pages}{27268\bibrangedash 27286}
+      \range{pages}{19}
+      \verb{urlraw}
+      \verb https://proceedings.mlr.press/v162/zhou22g.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.mlr.press/v162/zhou22g.html
+      \endverb
+    \endentry
+    \entry{zeng2023dlinear}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=4cd02231d5accc3c282905f2cc208b6d}{%
+           family={Zeng},
+           familyi={Z\bibinitperiod},
+           given={Ailing},
+           giveni={A\bibinitperiod}}}%
+        {{hash=814235f06a36786f063769d5989aaa86}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Muxi},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f4a4cbf770add19c206827116c68732e}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Lei},
+           giveni={L\bibinitperiod}}}%
+        {{hash=6cacd034725d0431a7b1f3fd4a060c02}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{1421b5d7ba9106fd2b798e476462b848}
+      \strng{fullhash}{07917b1729d8e9e8052f63e608150bb7}
+      \strng{bibnamehash}{07917b1729d8e9e8052f63e608150bb7}
+      \strng{authorbibnamehash}{07917b1729d8e9e8052f63e608150bb7}
+      \strng{authornamehash}{1421b5d7ba9106fd2b798e476462b848}
+      \strng{authorfullhash}{07917b1729d8e9e8052f63e608150bb7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the AAAI Conference on Artificial Intelligence}
+      \field{number}{9}
+      \field{title}{Are Transformers Effective for Time Series Forecasting?}
+      \field{volume}{37}
+      \field{year}{2023}
+      \field{pages}{11121\bibrangedash 11128}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1609/aaai.v37i9.26317
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2205.13504
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2205.13504
+      \endverb
+    \endentry
+    \entry{wu2023timesnet}{inproceedings}{}
+      \name{author}{6}{}{%
+        {{hash=98dce96f41870f1bbabf03de06a05caa}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Haixu},
+           giveni={H\bibinitperiod}}}%
+        {{hash=1e8cc4324a833b03b5f60ededd557cdf}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Tengge},
+           giveni={T\bibinitperiod}}}%
+        {{hash=bc6c6f66f139beef784a50d9f1485019}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yong},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0c3d4b55e7357f9926f171ace018696d}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Hang},
+           giveni={H\bibinitperiod}}}%
+        {{hash=5677a530ed74bcd73cbf45f8088a8418}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jianmin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=867778fd4a7456937f929a855edfaf77}{%
+           family={Long},
+           familyi={L\bibinitperiod},
+           given={Mingsheng},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{338d0f3691411e7dad093368d83de073}
+      \strng{fullhash}{1e35b5f882adb96b5619c146ed038ee9}
+      \strng{bibnamehash}{1e35b5f882adb96b5619c146ed038ee9}
+      \strng{authorbibnamehash}{1e35b5f882adb96b5619c146ed038ee9}
+      \strng{authornamehash}{338d0f3691411e7dad093368d83de073}
+      \strng{authorfullhash}{1e35b5f882adb96b5619c146ed038ee9}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations}
+      \field{title}{TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://openreview.net/pdf?id=ju_Uqw384Oq
+      \endverb
+      \verb{url}
+      \verb https://openreview.net/pdf?id=ju_Uqw384Oq
+      \endverb
+    \endentry
+    \entry{liu2024itransformer}{inproceedings}{}
+      \name{author}{7}{}{%
+        {{hash=bc6c6f66f139beef784a50d9f1485019}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yong},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=1e8cc4324a833b03b5f60ededd557cdf}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Tengge},
+           giveni={T\bibinitperiod}}}%
+        {{hash=7d602c606bbdac9b7503677f466b90bc}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Haoran},
+           giveni={H\bibinitperiod}}}%
+        {{hash=98dce96f41870f1bbabf03de06a05caa}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Haixu},
+           giveni={H\bibinitperiod}}}%
+        {{hash=8c23fdbe9467d8a9fb05caa4b245e273}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shiyu},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3307e9e3f72bae4785c2e86c048806e8}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Lintao},
+           giveni={L\bibinitperiod}}}%
+        {{hash=867778fd4a7456937f929a855edfaf77}{%
+           family={Long},
+           familyi={L\bibinitperiod},
+           given={Mingsheng},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{412b864aa3b1e9ea4dc53d3c2421cf2c}
+      \strng{fullhash}{77bd26ccbf53984e09f69cbd09ca98df}
+      \strng{bibnamehash}{77bd26ccbf53984e09f69cbd09ca98df}
+      \strng{authorbibnamehash}{77bd26ccbf53984e09f69cbd09ca98df}
+      \strng{authornamehash}{412b864aa3b1e9ea4dc53d3c2421cf2c}
+      \strng{authorfullhash}{77bd26ccbf53984e09f69cbd09ca98df}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International Conference on Learning Representations}
+      \field{title}{iTransformer: Inverted Transformers Are Effective for Time Series Forecasting}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://proceedings.iclr.cc/paper_files/paper/2024/hash/2ea18fdc667e0ef2ad82b2b4d65147ad-Abstract-Conference.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.iclr.cc/paper_files/paper/2024/hash/2ea18fdc667e0ef2ad82b2b4d65147ad-Abstract-Conference.html
+      \endverb
+    \endentry
+    \entry{sun2025tfps}{inproceedings}{}
+      \name{author}{6}{}{%
+        {{hash=a4e2fbbe98fed4d26b6a767042150763}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Yanru},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=06e38211e5080dd3325baa796c850725}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Zongxia},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=5739bc03fecbe58b6a8baf7194db2938}{%
+           family={Eldele},
+           familyi={E\bibinitperiod},
+           given={Emadeldeen},
+           giveni={E\bibinitperiod}}}%
+        {{hash=189d6fc4f4bcd825e372b76e6828144b}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Dongyue},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b8a0fb91ee1e348c1963577d64c2b566}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Qinghua},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=95b6d28f9dd62176f72f62fc7c148126}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Min},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Curran Associates, Inc.}%
+      }
+      \strng{namehash}{e693b7e3cde1b243f04c0ce9fc561530}
+      \strng{fullhash}{ca681a3b9802d42d1262ca476ea4f360}
+      \strng{bibnamehash}{ca681a3b9802d42d1262ca476ea4f360}
+      \strng{authorbibnamehash}{ca681a3b9802d42d1262ca476ea4f360}
+      \strng{authornamehash}{e693b7e3cde1b243f04c0ce9fc561530}
+      \strng{authorfullhash}{ca681a3b9802d42d1262ca476ea4f360}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{eprinttype}{arxiv}
+      \field{title}{Learning Pattern-Specific Experts for Time Series Forecasting Under Patch-level Distribution Shift}
+      \field{volume}{38}
+      \field{year}{2025}
+      \field{pages}{91810\bibrangedash 91844}
+      \range{pages}{35}
+      \verb{doi}
+      \verb 10.52202/085713-3071
+      \endverb
+      \verb{eprint}
+      \verb 2410.09836
+      \endverb
+      \verb{urlraw}
+      \verb https://proceedings.neurips.cc/paper_files/paper/2025/hash/8491a7fcc218946b471b600a915c8b02-Abstract-Conference.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.neurips.cc/paper_files/paper/2025/hash/8491a7fcc218946b471b600a915c8b02-Abstract-Conference.html
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

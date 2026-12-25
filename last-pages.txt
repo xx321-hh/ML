@@ -1,0 +1,42 @@
+这些补充能够回答当前结果尚未解决的两个问题：误差下降主要来自哪一项干预，以
+及在实际设备异常与计算预算约束下是否仍具应用价值。
+
+
+
+
+                  9
+6     参考文献
+[1]   H. Zhou, S. Zhang, J. Peng, S. Zhang, J. Li, H. Xiong, and W. Zhang. “Informer: Beyond
+      Eﬀicient Transformer for Long Sequence Time-Series Forecasting”. In: Proceedings of
+      the AAAI Conference on Artificial Intelligence. Vol. 35. 12. 2021, pp. 11106–11115. doi:
+      10.1609/aaai.v35i12.17325.
+[2]   Y. Nie, N. H. Nguyen, P. Sinthong, and J. Kalagnanam. “A Time Series is Worth
+      64 Words: Long-term Forecasting with Transformers”. In: International Conference on
+      Learning Representations. 2023.
+[3]   X. Wu, X. Qiu, H. Cheng, Z. Li, J. Hu, C. Guo, and B. Yang. “Enhancing Time
+      Series Forecasting through Selective Representation Spaces: A Patch Perspective”. In:
+      Advances in Neural Information Processing Systems. Vol. 38. Curran Associates, Inc.,
+      2025, pp. 23328–23354. doi: 10.52202/085713-0789.
+[4]   T. Zhou, Z. Ma, Q. Wen, X. Wang, L. Sun, and R. Jin. “FEDformer: Frequency En-
+      hanced Decomposed Transformer for Long-term Series Forecasting”. In: Proceedings
+      of the 39th International Conference on Machine Learning. Vol. 162. Proceedings of
+      Machine Learning Research. PMLR, 2022, pp. 27268–27286.
+[5]   A. Zeng, M. Chen, L. Zhang, and Q. Xu. “Are Transformers Effective for Time Series
+      Forecasting?” In: Proceedings of the AAAI Conference on Artificial Intelligence. Vol. 37.
+      9. 2023, pp. 11121–11128. doi: 10.1609/aaai.v37i9.26317.
+[6]   H. Wu, T. Hu, Y. Liu, H. Zhou, J. Wang, and M. Long. “TimesNet: Temporal 2D-
+      Variation Modeling for General Time Series Analysis”. In: International Conference on
+      Learning Representations. 2023.
+[7]   Y. Liu, T. Hu, H. Zhang, H. Wu, S. Wang, L. Ma, and M. Long. “iTransformer: Inverted
+      Transformers Are Effective for Time Series Forecasting”. In: International Conference
+      on Learning Representations. 2024.
+[8]   Y. Sun, Z. Xie, E. Eldele, D. Chen, Q. Hu, and M. Wu. “Learning Pattern-Specific
+      Experts for Time Series Forecasting Under Patch-level Distribution Shift”. In: Ad-
+      vances in Neural Information Processing Systems. Vol. 38. Curran Associates, Inc.,
+      2025, pp. 91810–91844. doi: 10.52202/085713-3071.
+
+
+
+
+                                              10
+
