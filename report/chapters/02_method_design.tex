@@ -1,0 +1,128 @@
+﻿\FloatBarrier
+\section{实验设计}
+\label{sec:method}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figure1.png}
+\caption{鲁棒 HCSRSNet 架构}
+\label{fig:hcsrsnet}
+\end{figure}
+图~\ref{fig:hcsrsnet} 展示了本文提出的 HCSRSNet 架构。该方法在原 SRSNet 的基础上引入了预测区间条件化选择器（HCS）和配对历史视图的鲁棒训练。HCS 通过为不同未来区间生成独立查询，使选择器能够针对每个区间选择最相关的历史片段；鲁棒训练则通过人工扰动生成受损历史视图，并对选择器施加约束，降低其对受损片段的依赖。
+
+\subsection{原始 SRS 的候选构造与表示融合}
+设 patch 长度为 \(p\)、常规步长为 \(s\)。在序列末端复制最后一个观测，使补齐长度为
+\(T'=p+(n-1)s\)，则常规 patch 数和步长为 1 的密集候选数分别为
+\begin{equation}
+ n=\left\lceil\frac{T-p}{s}\right\rceil+1,\qquad
+ K=(n-1)s+1.
+ \label{eq:patch-count}
+\end{equation}
+候选
+\(\mathbf P_{b,c,k}\in\mathbb R^p\) 包含来自变量 \(c\) 的一个历史片段；槽位
+\(j=1,\ldots,n\) 表示要构造的表示位置。原 SRS 用两层感知机为候选输出各槽位分数，并沿候选维取最大值执行硬选择；随后为所选片段产生重排分数，按降序构成重组视图。不同槽位不带无放回约束，因而并非互异候选的 top-\(n\) 选择。
+
+记原始分块和重组分块为 \(\mathbf O,\mathbf R\)，自适应融合可写成
+\begin{equation}
+ \mathbf Z=\sigma(\boldsymbol\alpha)\odot E_{\rm org}(\mathbf O)
+ +(1-\sigma(\boldsymbol\alpha))\odot E_{\rm rec}(\mathbf R),
+ \label{eq:fusion}
+\end{equation}
+其中 \(E_{\rm org},E_{\rm rec}\) 为线性嵌入，
+\(\boldsymbol\alpha\in\mathbb R^{n\times d_{\rm model}}\) 为可学习参数。
+融合保留了原始相邻分块作为信息通路。
+
+\subsection{HCS：预测区间条件化的历史选择}
+不同未来区间未必需要相同的历史证据。HCS 扩展将长度 \(L\) 划分为
+\(G=3\) 个固定连续区间：
+\begin{equation}
+ a_g=\left\lfloor\frac{gL}{G}\right\rfloor,\quad
+ b_g=\left\lfloor\frac{(g+1)L}{G}\right\rfloor,\quad
+ g=0,\ldots,G-1.
+\end{equation}
+第 \(g\) 组对应未来的第 \(a_g+1\) 至 \(b_g\) 步；边界按规则预设，不参与学习。组别只指未来输出区间，并不把历史切成三个只能各自访问的区域：每组均可访问全部 \(K\) 个历史候选，同一 patch 可以在不同组中重复入选。
+
+首先共享编码候选并生成窗口上下文：
+\begin{equation}
+ \mathbf h_{b,c,k}=\operatorname{ReLU}(W_p\mathbf P_{b,c,k}+\mathbf b_p),
+ \qquad
+ \mathbf c_{b,c}=\frac1K\sum_{k=1}^K\mathbf h_{b,c,k}.
+ \label{eq:encoding}
+\end{equation}
+令 \(\mathbf e_g\) 为可学习的区间嵌入，以拼接运算生成组查询：
+\begin{equation}
+ \mathbf q_{b,c,g}
+ =\tanh\!\left(W_q[\mathbf c_{b,c};\mathbf e_g]+\mathbf b_q\right).
+ \label{eq:query}
+\end{equation}
+候选、区间和槽位共同决定评分与硬选择：
+\begin{align}
+ s_{b,c,k,g,j}
+ &=\left[W_o\tanh\!\left(W_h\mathbf h_{b,c,k}
+       +W_q'\mathbf q_{b,c,g}\right)+\mathbf b_o\right]_j,
+       \label{eq:score}\\
+ i_{b,c,g,j}&=\arg\max_k s_{b,c,k,g,j}.
+ \label{eq:selection}
+\end{align}
+\(W_q\) 与 \(W_q'\) 是不同映射；前者生成查询，后者将查询投影到评分空间。查询只依赖历史上下文和区间编号，不包含未来目标。
+
+对每个组，模型将入选 patch 经共享编码器和组查询生成重排分数，按分数降序排列。组内重组嵌入与原始分块嵌入按式~\eqref{eq:fusion} 融合，并加入可学习的区间表示，形成
+\(\mathbf Z_{b,c,g}\in\mathbb R^{n\times d_{\rm model}}\)。
+独立的区间线性预测头输出
+\begin{equation}
+ \widehat{\mathbf Y}^{(g)}
+ =H_g(\operatorname{vec}(\mathbf Z_g)),\qquad
+ \widehat{\mathbf Y}
+ =\operatorname{Concat}_{\rm time}
+   (\widehat{\mathbf Y}^{(0)},\widehat{\mathbf Y}^{(1)},\widehat{\mathbf Y}^{(2)}).
+\end{equation}
+各头的输出长度为 \(b_g-a_g\)，因此拼接后恰为完整 horizon。模型包含输入窗口的可逆归一化与输出反归一化。
+
+\subsection{配对历史视图与候选受损掩码}
+区间条件化解决“为不同未来选择什么历史”，鲁棒训练则对“选择是否过度依赖受损片段”施加约束。所有训练批次使用干净输入；每隔 2 个训练 batch 额外执行一次鲁棒分支。该分支对每个样本--变量组合以概率 \(0.5\) 抽取一个连续 24 步片段，起点在合法历史位置中随机采样，并等概率采用以下一种变换：
+\begin{enumerate}
+ \item 以该样本该变量整个历史窗口的均值填充片段，模拟局部缺失；
+ \item 加入标准差为该窗口标准差 \(4\) 倍的零均值高斯噪声，模拟局部异常。
+\end{enumerate}
+两种变换都只修改历史，不替换未来标签。记受损位置掩码为
+\(M_{b,t,c}\in\{0,1\}\)，候选掩码为
+\begin{equation}
+ A_{b,c,k}
+ =\mathbb I\!\left[\sum_{r=0}^{p-1}M'_{b,k+r-1,c}>0\right],
+\end{equation}
+其中 \(M'\) 与输入采用相同的末端复制补齐，其时间位置从 0 编号，候选编号 \(k=1,\ldots,K\)。只要候选覆盖任一受损位置，就记为受损候选。相应集合记作 \(\mathcal A_{b,c}\)，其补集记作 \(\mathcal U_{b,c}\)。该掩码由训练时的人工扰动位置产生，仅用于辅助损失；推理时不要求额外提供真实故障掩码。
+
+\subsection{预测与选择器的联合训练目标}
+记干净与受损视图的评分为 \(s^{\rm cl},s^{\rm co}\)，在候选维以温度
+\(\tau=1\) 作 softmax。完整候选分布记为
+\(\pi^v_{b,c,k,g,j}\)，\(v\in\{{\rm cl},{\rm co}\}\)；限定在未受损集合并重新归一化后为
+\begin{equation}
+ \pi^{v,\mathcal U}_{b,c,k,g,j}
+ =\frac{\exp(s^v_{b,c,k,g,j}/\tau)}
+ {\sum_{u\in\mathcal U_{b,c}}\exp(s^v_{b,c,u,g,j}/\tau)},
+ \quad k\in\mathcal U_{b,c}.
+\end{equation}
+在执行鲁棒分支的 batch 中，训练目标为
+\begin{equation}
+ \mathcal L=\mathcal L_{\rm clean}
+ +0.5\mathcal L_{\rm corrupt}
+ +0.05\mathcal L_{\rm cons}
+ +0.05\mathcal L_{\rm mass}.
+ \label{eq:loss}
+\end{equation}
+其中前两项分别为
+\(\operatorname{MSE}(f_\theta(\mathbf X),\mathbf Y)\) 与
+\(\operatorname{MSE}(f_\theta(\widetilde{\mathbf X}),\mathbf Y)\)；
+其余两项定义为
+\begin{align}
+ \mathcal L_{\rm cons}
+ &=\mathbb E_{b,c,g,j}\!
+   D_{\rm KL}\!\left(
+   \operatorname{sg}(\pi^{{\rm cl},\mathcal U}_{b,c,:,g,j})
+   \,\Vert\,\pi^{{\rm co},\mathcal U}_{b,c,:,g,j}\right),\\
+ \mathcal L_{\rm mass}
+ &=\mathbb E_{b,c,g,j}
+   \sum_{k\in\mathcal A_{b,c}}\pi^{\rm co}_{b,c,k,g,j}.
+\end{align}
+\(\operatorname{sg}\) 表示停止梯度。KL 项使未受损候选间的相对选择分布在两个视图中保持稳定；概率质量项则惩罚受损视图向受损候选分配的总概率，并非直接惩罚预测误差。其他 batch 仅计算
+\(\mathcal L_{\rm clean}\)，因此式~\eqref{eq:loss} 的额外三项并非每个 batch 均启用。这些 softmax 分布用于训练约束，前向预测仍采用式~\eqref{eq:selection} 的硬选择。

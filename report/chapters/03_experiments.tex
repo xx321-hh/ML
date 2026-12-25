@@ -1,0 +1,46 @@
+﻿\FloatBarrier
+\section{实验设置}
+\label{sec:experiments}
+
+\subsection{数据集与参数设置}
+原 SRSNet 论文在 8 个数据集上进行实验，本文对其中 7 个数据集完成了复现。因实验环境显存限制，未复现数据集 Traffic 的实验。数据集覆盖四个 ETT 数据集（ETTh1、ETTh2 为小时级，ETTm1、ETTm2 为 15 分钟级），以及 Electricity、Solar、Weather 三个多变量预测基准。
+
+在每个数据集上都进行了 96、192、336、720 四种预测长度的实验，并按时间顺序划分数据，避免随机打乱造成未来信息泄漏，训练集、验证集、测试集的划分比例为 6：2：2。其他实验参数设置具体如表~\ref{tab:trainconfig} 所示。
+
+\begin{table}[H]
+\centering
+\caption{模型训练与预测配置}
+\label{tab:trainconfig}
+\renewcommand{\arraystretch}{1.15}% 适当增大行高
+\begin{tabularx}{\linewidth}{p{0.5\linewidth} X}
+\toprule
+参数 & 设置 \\
+\midrule
+预测长度  & 96、192、336、720 \\
+Patch 长度 & 24 \\
+Batch size & 32 \\
+隐藏维度  & 256 \\
+Dropout & 0.1 \\
+预测头 & Linear \\
+优化器 & Adam \\
+初始学习率 & 0.0001 \\
+最大训练轮数 & 100 \\
+Early stopping patience & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{对比设置与扰动协议}
+为区分鲁棒训练效果与单纯测试条件变化，设置两类对比模型。SRSNet 作为基线，在干净输入上训练，并在受损输入上验证和测试；鲁棒 HCSRSNet 采用鲁棒训练目标，并在相同的受损验证集和测试集上评估。两者使用一致的数据划分、随机种子和测试扰动协议，从而保证比较差异主要来自训练目标，而非数据条件或评估协议的变化。
+
+受损协议进一步区分训练阶段的随机扰动与验证/测试阶段的固定扰动。训练时对历史窗口随机选取连续片段施加缺失或异常扰动，用于构造受损视图；评估时固定扰动最近 24 步，对偶数编号变量采用均值填充，对奇数编号变量施加固定异常，未来标签保持干净。通道编号从 0 开始。该设置使训练扰动与评估扰动在作用阶段和随机性上保持明确区分，同时保证验证/测试条件可复现。
+
+\subsection{评价指标}
+本实验采用均方误差（MSE）和平均绝对误差（MAE）评价预测性能，二者均在归一化后的预测空间内计算，数值越低表示预测越准确。给定预测长度 $T$、变量数 $C$，真实未来序列为 $y_{t+i}^{(c)}$，模型预测为 $\hat{y}_{t+i}^{(c)}$，则
+\begin{equation}
+\mathrm{MSE}=\frac{1}{CT}\sum_{c=1}^{C}\sum_{i=1}^{T}\left(\hat{y}_{t+i}^{(c)}-y_{t+i}^{(c)}\right)^2,
+\end{equation}
+\begin{equation}
+\mathrm{MAE}=\frac{1}{CT}\sum_{c=1}^{C}\sum_{i=1}^{T}\left|\hat{y}_{t+i}^{(c)}-y_{t+i}^{(c)}\right|.
+\end{equation}
+MSE 对大误差更敏感，能够反映局部异常预测的惩罚；MAE 衡量平均绝对偏差，对误差分布的解释更直接。对每个数据集–预测长度组合，先在测试集全部样本、变量和各个预测步上计算 MSE 与 MAE，再作等权平均得到总体指标。

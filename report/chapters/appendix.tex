@@ -1,0 +1,109 @@
+\section*{7 附录}
+
+\section{各数据集与预测长度的完整结果}\label{app:full-results}
+
+本表列出七个数据集在四种预测长度下的 SRSNet 与鲁棒 HCSRSNet 的 MSE/MAE，粗体为该行最低的 MSE。
+
+\small
+\begin{xltabular}{\linewidth}{l c >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\caption{完整结果表}
+\label{tab:appendix-full-results}\\
+\toprule
+数据集 & 预测长度 & SRSNet MSE/MAE & 鲁棒 HCSRSNet MSE/MAE \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{c}{表~\thetable\ （续）}\\
+\toprule
+数据集 & 预测长度 & SRSNet MSE/MAE & 鲁棒 HCSRSNet MSE/MAE \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{续下页}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+ETTh1 & 96  & 0.8296/0.6920 & \textbf{0.7705}/0.6607 \\
+ETTh1 & 192 & 0.7111/0.6290 & \textbf{0.6940}/0.6226 \\
+ETTh1 & 336 & 0.7287/0.6463 & \textbf{0.6574}/0.5988 \\
+ETTh1 & 720 & 0.6855/0.6407 & \textbf{0.6262}/0.6031 \\
+\midrule
+ETTh2 & 96  & 0.9095/0.6408 & \textbf{0.8212}/0.6062 \\
+ETTh2 & 192 & 0.7322/0.5788 & \textbf{0.6774}/0.5542 \\
+ETTh2 & 336 & \textbf{0.6127}/0.5438 & 0.6642/0.5671 \\
+ETTh2 & 720 & \textbf{0.5859}/0.5462 & 0.5972/0.5528 \\
+\midrule
+ETTm1 & 96  & 0.6300/0.5778 & \textbf{0.5409}/0.5032 \\
+ETTm1 & 192 & 0.5609/0.5295 & \textbf{0.5268}/0.5036 \\
+ETTm1 & 336 & 0.5405/0.5156 & \textbf{0.5084}/0.4900 \\
+ETTm1 & 720 & 0.5451/0.5133 & \textbf{0.5096}/0.4781 \\
+\midrule
+ETTm2 & 96  & \textbf{0.7418}/0.5517 & 0.7846/0.5669 \\
+ETTm2 & 192 & \textbf{0.6638}/0.5223 & 0.6683/0.5243 \\
+ETTm2 & 336 & 0.6343/0.5118 & \textbf{0.6119}/0.5038 \\
+ETTm2 & 720 & \textbf{0.5712}/0.4992 & 0.5966/0.5069 \\
+\midrule
+Electricity & 96  & 1.4597/0.9006 & \textbf{1.2236}/0.8277 \\
+Electricity & 192 & 1.1735/0.8083 & \textbf{1.0302}/0.7557 \\
+Electricity & 336 & 1.0401/0.7675 & \textbf{0.8836}/0.7073 \\
+Electricity & 720 & 0.8787/0.7079 & \textbf{0.7714}/0.6632 \\
+\midrule
+Solar & 96  & 0.7791/0.5865 & \textbf{0.6813}/0.5103 \\
+Solar & 192 & 0.6971/0.5885 & \textbf{0.5911}/0.5224 \\
+Solar & 336 & 0.5764/0.5372 & \textbf{0.4770}/0.4580 \\
+Solar & 720 & 0.5321/0.5291 & \textbf{0.4049}/0.4233 \\
+\midrule
+Weather & 96  & 0.4590/0.4124 & \textbf{0.4309}/0.4011 \\
+Weather & 192 & 0.4399/0.4092 & \textbf{0.4385}/0.4097 \\
+Weather & 336 & \textbf{0.4151}/0.3990 & 0.4271/0.4069 \\
+Weather & 720 & \textbf{0.4307}/0.4133 & 0.4313/0.4135 \\
+\end{xltabular}
+
+
+\section{AI 使用记录}\label{app:ai-usage}
+
+在本文的研究与撰写过程中，使用了codex、DeepSeek 等 AI 工具。具体使用情况如下：在代码编写阶段，AI 被用于辅助生成实验改进脚本；在论文撰写阶段，AI 被用于辅助检查语法错误、优化语句表达及 LaTeX 表格排版。部分交互记录如下所示：
+
+\newcommand{\appendixScreenshot}[3][0.40]{%
+  \begin{center}
+    \IfFileExists{#2}{%
+      \includegraphics[width=0.92\textwidth,height=#1\textheight,keepaspectratio]{#2}%
+    }{%
+      \fbox{\parbox[c][3.8cm][c]{0.84\textwidth}{\centering
+        \textbf{待补充 AI 使用截图}\\[0.5em]
+        请将截图保存至附图路径后重新编译。}}%
+    }
+    \captionsetup{hypcap=false}
+    \captionof{figure}{#3}
+  \end{center}
+}
+
+\appendixScreenshot[0.46]{figures/ai_1.png}{AI 辅助初步代码编写}
+\appendixScreenshot[0.32]{figures/ai_2.png}{AI 辅助 LaTeX 文档修改}
+\appendixScreenshot[0.40]{figures/ai_3.png}{AI 辅助润色论文内容}
+
+\newfontfamily\appendixCodeFont{Consolas}
+
+\section{skill文件}\label{app:skill}
+
+以下是在本实验中生成的skill文件，包含了实验的详细规格说明，负责实验报告的初稿撰写。
+\VerbatimInput[fontsize=\scriptsize,breaklines,frame=single,formatcom=\appendixCodeFont]{report_specification.md}
+
+
+\section{实验代码}\label{app:code}
+
+本附录展示了本项目的部分核心实验代码，包括区间条件化、扰动构造以及模型训练脚本。
+
+\subsection{区间条件化}
+\VerbatimInput[fontsize=\scriptsize,breaklines,frame=single,formatcom=\appendixCodeFont]{../ts_benchmark/baselines/srsnet/layers/HorizonConditionedSRS.py}
+
+\subsection{扰动构造}
+\VerbatimInput[fontsize=\scriptsize,breaklines,frame=single,formatcom=\appendixCodeFont]{../ts_benchmark/baselines/srsnet/utils/robust_augmentation.py}
+
+\subsection{模型训练脚本}
+\VerbatimInput[fontsize=\scriptsize,breaklines,frame=single,formatcom=\appendixCodeFont]{../ts_benchmark/baselines/srsnet/hcsrsnet.py}
+
+

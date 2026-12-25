@@ -1,0 +1,58 @@
+﻿\FloatBarrier
+\section{实验结果与分析}
+\label{sec:results}
+
+\subsection{论文复现结果}
+本实验首先对论文进行了复现，以 ETTh1、预测长度 96 为例，原论文报告的 MSE、MAE 约为 0.366、0.394；本地复现结果为 MSE 0.3655、MAE 0.3941，如表~\ref{tab:reproduction} 所示，复现结果与原论文基本一致。
+
+\begin{table}[htbp]
+\centering
+\caption{ETTh1复现结果}
+\label{tab:reproduction}
+\begin{tabular}{lcc}
+\toprule
+来源 & MSE & MAE \\
+\midrule
+原论文 & 0.366 & 0.394 \\
+本地复现 & 0.3655 & 0.3941 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{主要实验结果}
+表~\ref{tab:mean-results} 给出了各数据集在四种预测长度上的平均 MSE 与 MAE。整体来看，鲁棒 HCSRSNet 在 7 个数据集中的 6 个上取得了更低的平均 MSE 和 MAE，说明配对干净/受损视图训练与区间条件化选择相结合后，模型在多数数据集上能够更稳定地筛选历史信息。具体而言，Electricity 和 Solar 上的平均 MSE 分别由 1.1380 和 0.6462 降至 0.9772 和 0.5386，平均 MAE 也同步下降；ETTm1 上的 MSE 由 0.5691 降至 0.5214，ETTh1 上的 MSE 由 0.7387 降至 0.6870，表明鲁棒训练对多变量基准和 ETT 小时级数据均有较明显的收益。ETTh2 上鲁棒 HCSRSNet 的平均 MSE 由 0.7101 降至 0.6900，但逐预测长度结果并非全部占优；Weather 上两种模型的平均差距较小，鲁棒 HCSRSNet 仅略优。ETTm2 是例外，SRSNet 的平均 MSE 和 MAE 分别为 0.6528 和 0.5213，优于鲁棒 HCSRSNet 的 0.6654 和 0.5255，说明鲁棒训练并非在所有数据分布上都带来正收益。若对 7 个数据集的均值再作等权平均，MSE 由 0.6987 降至 0.6445，相对下降约 7.76\%，MAE 由 0.5785 降至 0.5479，下降约 5.29\%，与总体结论一致。但部分数据集在单一预测长度上仍存在退化，表明模型优势具有数据集和预测长度依赖性。
+
+\begin{table}[H]
+\centering
+\caption{各数据集在四种预测长度上的平均预测性能}
+\label{tab:mean-results}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcc}
+\toprule
+数据集 & SRSNet 均值 MSE / MAE & 鲁棒 HCSRSNet 均值 MSE / MAE \\
+\midrule
+ETTh1 & 0.7387 / 0.6520 & \textbf{0.6870 / 0.6213} \\
+ETTh2 & 0.7101 / 0.5774 & \textbf{0.6900 / 0.5701} \\
+ETTm1 & 0.5691 / 0.5341 & \textbf{0.5214 / 0.4937} \\
+ETTm2 & \textbf{0.6528 / 0.5213} & 0.6654 / 0.5255 \\
+Electricity & 1.1380 / 0.7961 & \textbf{0.9772 / 0.7385} \\
+Solar & 0.6462 / 0.5603 & \textbf{0.5386 / 0.4785} \\
+Weather & 0.4362 / 0.4085 & \textbf{0.4320 / 0.4078} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{预测长度分析}
+
+图~\ref{fig:mse-by-horizon} 将 ETTh1、ETTm1、Electricity 和 Solar 四个数据集的鲁棒 HCSRSNet MSE 绘制在同一坐标轴中，以观察预测长度变化趋势，四条曲线总体随预测长度增加而下降；ETTm1 在 720 步处较 336 步有轻微回升，这表明模型在更长预测区间下仍保持稳定，但不同数据集的误差水平与变化斜率存在差异。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/robust_hcsrsnet_mse_four_datasets.pdf}
+\caption{四个数据集上鲁棒 HCSRSNet 的 MSE 随预测长度变化}
+\label{fig:mse-by-horizon}
+\end{figure}
+
+\subsection{结果边界}
+本研究的结论仅适用于 ETTh1、ETTh2、ETTm1、ETTm2、Electricity、Solar 和 Weather 七个数据集，以及预测长度为 96、192、336、720 的当前实验设置。测试采用历史窗口局部混合扰动：最近 24 步被均值填充或施加固定异常，未来真实目标保持干净。在 28 组有效配对结果中，鲁棒 HCSRSNet 的 MSE 有 21 组、MAE 有 20 组低于 SRSNet，但部分数据集和预测长度仍出现退化，因此不能据此认为 HCSRSNet 在所有场景下均更优。合成扰动也不能完全代表真实传感器故障、自然缺失或分布漂移。Traffic 因显存不足未获得有效指标，故不纳入性能比较。
